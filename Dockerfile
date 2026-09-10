@@ -1,4 +1,4 @@
-FROM alpine:3.18 AS patch_builder
+FROM alpine:3.24 AS patch_builder
 WORKDIR /app
 
 # Squash all the changes into a single patch
@@ -7,7 +7,7 @@ COPY Makefile ./
 COPY moc ./moc
 RUN make 0001-Add-FluidSynth-decoder-plugin.patch
 
-FROM debian:bookworm-slim AS builder
+FROM debian:trixie-slim AS builder
 
 WORKDIR /app
 
@@ -31,7 +31,7 @@ RUN cd ./*/ \
  && dch --nmu "Add FluidSynth decoder plugin" \
  && dpkg-buildpackage --unsigned-source --unsigned-changes
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 # For better caching, install first the official Debian MOC package to pull all dependencies
 RUN apt-get update \
