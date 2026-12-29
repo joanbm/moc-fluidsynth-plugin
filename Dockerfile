@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS patch_builder
+FROM alpine:3.25 AS patch_builder
 WORKDIR /app
 
 # Squash all the changes into a single patch
