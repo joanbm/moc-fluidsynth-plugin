@@ -3,6 +3,8 @@ CC := gcc
 FLUIDSYNTH_FLAGS = $(shell pkg-config --exists fluidsynth && pkg-config --cflags --libs fluidsynth)
 SMF_FLAGS = $(shell pkg-config --exists smf && pkg-config --cflags --libs smf && echo "-DHAVE_SMF")
 
+MOC_INCLUDE_DIR := $(if $(wildcard /usr/include/moc/decoder.h),/usr/include/moc,moc)
+
 # Try to detect MOC's decoder_plugins directory path... not the nicest code
 MOC_PLUGINS_DIR = $(shell strings "$$(which mocp)" /usr/bin/mocp | grep -x /.*/decoder_plugins | head -1)
 
@@ -13,7 +15,7 @@ all: libfluidsynth_decoder.so
 libfluidsynth_decoder.so: moc/decoder_plugins/fluidsynth/fluidsynth.c
 	@:$(if $(FLUIDSYNTH_FLAGS),, $(error Could not determine FLUIDSYNTH_FLAGS. Is FluidSynth installed?))
 	@:$(if $(SMF_FLAGS),, $(warning Could not determine SMF_FLAGS. Is libsmf installed?))
-	$(CC) -Wall -Wextra -fPIC -DSTANDALONE -Imoc -shared moc/decoder_plugins/fluidsynth/fluidsynth.c \
+	$(CC) -Wall -Wextra -fPIC -DSTANDALONE -I$(MOC_INCLUDE_DIR) -shared moc/decoder_plugins/fluidsynth/fluidsynth.c \
 		$(FLUIDSYNTH_FLAGS) $(SMF_FLAGS) -o libfluidsynth_decoder.so
 
 install: libfluidsynth_decoder.so
