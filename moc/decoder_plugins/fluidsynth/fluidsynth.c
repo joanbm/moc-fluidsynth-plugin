@@ -27,14 +27,11 @@
 #include <smf.h>
 #endif
 
-#define DEBUG
-
 #include "common.h"
-#include "io.h"
 #include "decoder.h"
-#include "log.h"
-#include "files.h"
+#ifndef STANDALONE
 #include "options.h"
+#endif
 
 struct fluidsynth_data
 {
